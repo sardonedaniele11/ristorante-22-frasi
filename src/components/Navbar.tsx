@@ -194,8 +194,11 @@ export default function Navbar() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#8c1d28] hover:bg-[#a12330] text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-md shadow-[#8c1d28]/20 transition-all hover:scale-105"
+              className="relative inline-flex items-center gap-2 bg-[#8c1d28] hover:bg-[#a12330] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-md shadow-[#8c1d28]/20 transition-all hover:scale-105"
             >
+              <span className="absolute -top-2 right-2 px-1.5 py-0.5 rounded-full bg-emerald-600 text-white text-[9px] font-black tracking-tight border border-white">
+                -20%
+              </span>
               <WhatsAppIcon className="w-4 h-4 fill-white" />
               <span>Prenota Tavolo</span>
             </a>
