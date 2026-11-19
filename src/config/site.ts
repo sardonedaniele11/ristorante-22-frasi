@@ -18,6 +18,7 @@ export interface CustomerReview {
 
 export const siteConfig = {
   name: "22 Frasi",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.22frasi.it",
   subtitle: "Cucina Caratteristica Pugliese",
   descriptor: "Bistrot • Caffetteria • Eventi • Catering",
   tagline: "I sapori autentici della Puglia nel cuore di Bari: formule pranzo espresse, piatti della tradizione barese, carni alla brace e grandi vini pugliesi.",
