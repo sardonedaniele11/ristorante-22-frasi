@@ -82,27 +82,12 @@ export default function ContactAndHours() {
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <h5 className="font-serif font-bold text-[#26170d] text-xs sm:text-sm">Telefono Fisso Locale</h5>
+                    <h5 className="font-serif font-bold text-[#26170d] text-xs sm:text-sm">Telefono Bistrò</h5>
                     <a
                       href={`tel:${siteConfig.contact.phone}`}
                       className="text-xs sm:text-sm text-[#8c1d28] hover:underline"
                     >
                       {siteConfig.contact.phoneDisplay}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5">
-                  <div className="p-2 rounded-lg bg-[#faf5ec] text-[#8c1d28] border border-[#dfcfb9] mt-0.5">
-                    <Phone className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h5 className="font-serif font-bold text-[#26170d] text-xs sm:text-sm">Recapito Cellulare</h5>
-                    <a
-                      href={`tel:${siteConfig.contact.phoneMobile}`}
-                      className="text-xs sm:text-sm text-[#8c1d28] hover:underline"
-                    >
-                      {siteConfig.contact.phoneMobileDisplay}
                     </a>
                   </div>
                 </div>

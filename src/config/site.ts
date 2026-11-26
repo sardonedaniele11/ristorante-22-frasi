@@ -33,8 +33,6 @@ export const siteConfig = {
   contact: {
     phone: "+390802369792",
     phoneDisplay: "+39 080 236 9792",
-    phoneMobile: "+393337940295",
-    phoneMobileDisplay: "+39 333 794 0295",
     whatsapp: "393274135733",
     whatsappDisplay: "+39 327 413 5733",
     whatsappDefaultMessage:
