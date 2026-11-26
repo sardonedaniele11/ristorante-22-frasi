@@ -36,7 +36,7 @@ export const siteConfig = {
     whatsapp: "393274135733",
     whatsappDisplay: "+39 327 413 5733",
     whatsappDefaultMessage:
-      "Ciao! Vorrei prenotare un tavolo presso 22 Frasi a Bari approfittando della promozione con sconto del 20%.",
+      "Ciao! Vorrei prenotare un tavolo presso 22 Frasi a Bari approfittando della promozione con sconto del 30%.",
     instagram: "https://www.instagram.com/22frasi.puglia/",
     instagramHandle: "@22frasi.puglia",
     facebook: "https://www.facebook.com/22FraSi/?locale=it_IT",

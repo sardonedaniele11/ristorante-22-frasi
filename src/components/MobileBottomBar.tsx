@@ -31,7 +31,7 @@ export default function MobileBottomBar() {
           <span className="text-[10px] font-bold text-[#8c1d28]">Menù</span>
         </Link>
 
-        {/* WhatsApp Prenota (Centrale in Evidenza con badge -20%) */}
+        {/* WhatsApp Prenota (Centrale in Evidenza con badge -30%) */}
         <a
           href={whatsappUrl}
           target="_blank"
@@ -39,7 +39,7 @@ export default function MobileBottomBar() {
           className="relative flex-[1.4] flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-xs active:scale-95 transition-all"
         >
           <span className="absolute -top-2 right-1 px-1.5 py-0.2 rounded-full bg-[#8c1d28] text-white text-[9px] font-black tracking-tight border border-white">
-            -20%
+            -30%
           </span>
           <WhatsAppIcon className="w-3.5 h-3.5 fill-white" />
           <span className="text-xs">Prenota</span>

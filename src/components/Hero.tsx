@@ -46,12 +46,12 @@ export default function Hero() {
           Primi caldi della tradizione • Formule Pranzo • Dehor all&apos;aperto
         </p>
 
-        {/* Promo Badge Sconto 20% Prenotazione WhatsApp */}
+        {/* Promo Badge Sconto 30% Prenotazione WhatsApp */}
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8c1d28] text-white text-[11px] sm:text-xs font-bold tracking-wide mb-2.5 shadow-sm border border-[#d89d42]/60 animate-bounce">
-          <span>🔥 Sconto 20% prenotando direttamente su WhatsApp!</span>
+          <span>🔥 Sconto 30% prenotando direttamente su WhatsApp!</span>
         </div>
 
-        {/* Fast Action Buttons: Prenota (-20%), Menù PDF, Dove Siamo, Instagram, Facebook */}
+        {/* Fast Action Buttons: Prenota (-30%), Menù PDF, Dove Siamo, Instagram, Facebook */}
         <div className="w-full max-w-2xl flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
           <a
             href={whatsappUrl}
@@ -60,7 +60,7 @@ export default function Hero() {
             className="inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 sm:px-4.5 py-2 rounded-xl shadow-md transition-all hover:scale-105"
           >
             <WhatsAppIcon className="w-4 h-4 fill-white" />
-            <span>Prenota • Sconto 20%</span>
+            <span>Prenota • Sconto 30%</span>
           </a>
 
           <Link

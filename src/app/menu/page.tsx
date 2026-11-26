@@ -146,13 +146,13 @@ export default function MenuPage() {
               </div>
             </div>
 
-            {/* Prenotazione Tavolo con Sconto 20% */}
+            {/* Prenotazione Tavolo con Sconto 30% */}
             <div className="text-center p-6 sm:p-8 rounded-2xl bg-white border-2 border-emerald-500/40 shadow-sm max-w-xl mx-auto">
               <span className="inline-block px-3 py-1 rounded-full bg-[#8c1d28] text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-2">
                 🔥 Promo Esclusiva WhatsApp
               </span>
               <h3 className="text-base sm:text-lg font-serif font-bold text-[#26170d] mb-1.5">
-                Prenota via WhatsApp con il 20% di Sconto!
+                Prenota via WhatsApp con il 30% di Sconto!
               </h3>
               <p className="text-xs text-[#6d5644] mb-4">
                 Prenotazione rapida senza intermediari e sconto immediato al tavolo.
@@ -164,7 +164,7 @@ export default function MenuPage() {
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-xs transition-all hover:scale-105"
               >
                 <WhatsAppIcon className="w-4 h-4 fill-white" />
-                <span>Prenota su WhatsApp (-20%)</span>
+                <span>Prenota su WhatsApp (-30%)</span>
               </a>
             </div>
           </div>
