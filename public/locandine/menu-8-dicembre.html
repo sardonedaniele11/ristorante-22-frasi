@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Locandina Menù 8 Dicembre - 22 Frasi Bari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #190f09;
+      color: #22140a;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 15px;
+    }
+
+    /* BARRA DEI COMANDI IN ALTO */
+    .toolbar {
+      width: 100%;
+      max-width: 800px;
+      margin-bottom: 25px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      padding: 12px 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(216, 157, 66, 0.3);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .btn-download {
+      background: #8c1d28;
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(140, 29, 40, 0.4);
+    }
+    .btn-download:hover {
+      background: #aa2432;
+      transform: translateY(-1px);
+    }
+    .btn-print {
+      background: #d89d42;
+      color: #1f1208;
+    }
+    .btn-print:hover {
+      background: #e9b35e;
+      transform: translateY(-1px);
+    }
+    .btn-wa {
+      background: #25d366;
+      color: #ffffff;
+    }
+    .btn-wa:hover {
+      background: #20ba59;
+      transform: translateY(-1px);
+    }
+
+    /* CONTENITORE LOCANDINA (SCALATO PER DISPLAY, SALVABILE A PIENA RISOLUZIONE) */
+    .flyer-wrapper {
+      max-width: 100%;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    .flyer {
+      width: 840px;
+      min-height: 1180px;
+      background: linear-gradient(180deg, #fdfbf7 0%, #f7f1e5 45%, #f2e7d3 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 50px 60px 42px 60px;
+      color: #22140a;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+      border-radius: 4px;
+    }
+
+    /* Cornici e angolari in oro e bordeaux */
+    .frame-outer {
+      position: absolute;
+      inset: 20px;
+      border: 2px solid #c69238;
+      pointer-events-none;
+      z-index: 5;
+    }
+    .frame-inner {
+      position: absolute;
+      inset: 27px;
+      border: 1px solid rgba(140, 29, 40, 0.35);
+      pointer-events-none;
+      z-index: 5;
+    }
+    .corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: #8c1d28;
+      border-style: solid;
+      z-index: 6;
+    }
+    .corner-tl { top: 16px; left: 16px; border-width: 4px 0 0 4px; }
+    .corner-tr { top: 16px; right: 16px; border-width: 4px 4px 0 0; }
+    .corner-bl { bottom: 16px; left: 16px; border-width: 0 0 4px 4px; }
+    .corner-br { bottom: 16px; right: 16px; border-width: 0 4px 4px 0; }
+
+    /* Filigrana */
+    .watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1.1);
+      opacity: 0.045;
+      pointer-events-none;
+      z-index: 1;
+      width: 600px;
+    }
+
+    /* TESTATA */
+    .header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+    }
+    .brand-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .brand-box img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+    .brand-name {
+      font-family: 'Cinzel', serif;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 5px;
+      color: #8c1d28;
+    }
+    .brand-tag {
+      font-size: 11px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: #6d4d31;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .badge-event {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #8c1d28 0%, #6e141e 100%);
+      color: #ffffff;
+      padding: 7px 22px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      box-shadow: 0 5px 15px rgba(140, 29, 40, 0.25);
+      border: 1px solid #d89d42;
+      margin-bottom: 10px;
+    }
+    .event-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 46px;
+      font-weight: 900;
+      color: #1f1208;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+    }
+    .event-title span {
+      color: #8c1d28;
+      font-style: italic;
+    }
+    .event-date {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #553e2d;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin: 14px auto 10px auto;
+    }
+    .divider-line {
+      height: 1px;
+      width: 100px;
+      background: linear-gradient(90deg, transparent, #c69238, transparent);
+    }
+    .divider-star {
+      color: #c69238;
+      font-size: 15px;
+    }
+
+    /* CORPO DEL MENU */
+    .menu-body {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 0 10px;
+    }
+
+    .course-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(216, 157, 66, 0.45);
+      border-radius: 16px;
+      padding: 15px 22px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(60, 35, 15, 0.04);
+    }
+    .course-card.dessert {
+      background: rgba(255, 251, 245, 0.9);
+      border-color: rgba(140, 29, 40, 0.35);
+    }
+
+    .course-label {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #8c1d28;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .course-dish {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #1f1209;
+      line-height: 1.25;
+    }
+    .course-dish-highlight {
+      color: #8c1d28;
+      font-style: italic;
+    }
+    .course-sub {
+      font-size: 14px;
+      color: #553e2d;
+      font-weight: 600;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    /* FOOTER PREZZO & PRENOTAZIONI */
+    .footer {
+      position: relative;
+      z-index: 10;
+      margin-top: 8px;
+    }
+
+    .price-box {
+      background: linear-gradient(135deg, #24130a 0%, #170b05 100%);
+      color: #ffffff;
+      border: 2px solid #c69238;
+      border-radius: 18px;
+      padding: 14px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      margin-bottom: 12px;
+    }
+    .price-tag-title {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      color: #e5b364;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .price-included {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+    .price-included span {
+      color: #d89d42;
+      font-weight: 800;
+    }
+    .price-right {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+    .price-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 50px;
+      font-weight: 900;
+      color: #e8b86d;
+      line-height: 0.9;
+    }
+    .price-person {
+      font-size: 15px;
+      font-weight: 600;
+      color: #dfcfb9;
+      text-transform: uppercase;
+    }
+
+    /* Striscia Prenotazione & Contatti */
+    .booking-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: rgba(242, 231, 213, 0.75);
+      border-radius: 14px;
+      border: 1px solid #dfcfb9;
+    }
+    .booking-mandatory {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      font-weight: 800;
+      color: #8c1d28;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      background: #8c1d28;
+      border-radius: 50%;
+      box-shadow: 0 0 0 rgba(140, 29, 40, 0.6);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(140, 29, 40, 0.7); }
+      70% { box-shadow: 0 0 0 7px rgba(140, 29, 40, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(140, 29, 40, 0); }
+    }
+    .contact-items {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #22140a;
+    }
+    .contact-badge.wa {
+      color: #0b7842;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .address-footer {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #6e523b;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    /* REGOLE DI STAMPA */
+    @media print {
+      body {
+        background: transparent;
+        padding: 0;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .flyer {
+        width: 100%;
+        height: 100vh;
+        box-shadow: none;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA AZIONI VELOCI -->
+  <div class="toolbar">
+    <button class="btn btn-download" onclick="downloadLocandina()">
+      📥 Salva Immagine Locandina (HD)
+    </button>
+    <button class="btn btn-print" onclick="window.print()">
+      🖨️ Stampa / Salva in PDF
+    </button>
+    <a class="btn btn-wa" href="https://wa.me/393274135733?text=Ciao!%20Vorrei%20prenotare%20un%20tavolo%20per%20il%20pranzo%20dell'8%20Dicembre%20da%2022%20Frasi." target="_blank">
+      💬 Prenota su WhatsApp
+    </a>
+  </div>
+
+  <!-- LOCANDINA UFFICIALE -->
+  <div class="flyer-wrapper">
+    <div class="flyer" id="locandina">
+      <div class="frame-outer"></div>
+      <div class="frame-inner"></div>
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+
+      <!-- Filigrana Logo -->
+      <img src="/images/logo-clean.png" alt="22 Frasi" class="watermark">
+
+      <!-- TESTATA -->
+      <header class="header">
+        <div class="brand-box">
+          <img src="/images/logo-clean.png" alt="22 Frasi Bistrò">
+          <div class="brand-name">22 FRASI</div>
+        </div>
+        <div class="brand-tag">Cucina Caratteristica Pugliese • Bari Centro</div>
+
+        <div class="badge-event">
+          <span>✨ Festa dell'Immacolata ✨</span>
+        </div>
+
+        <h1 class="event-title">Pranzo dell'<span>8 Dicembre</span></h1>
+        <div class="event-date">Lunedì 8 Dicembre 2026 • A Pranzo</div>
+
+        <div class="divider">
+          <span class="divider-line"></span>
+          <span class="divider-star">✦ ✦ ✦</span>
+          <span class="divider-line"></span>
+        </div>
+      </header>
+
+      <!-- MENU PORTATE -->
+      <main class="menu-body">
+        <!-- ANTIPASTO -->
+        <div class="course-card">
+          <span class="course-label">L'Antipasto</span>
+          <div class="course-dish">
+            Insalata di Mazzancolle al Profumo di Agrumi
+          </div>
+          <div class="course-sub">
+            con <strong>Polenta fritta</strong> e <strong>Gnocco fritto</strong> dorato
+          </div>
+        </div>
+
+        <!-- PRIMO -->
+        <div class="course-card">
+          <span class="course-label">Il Primo Piatto</span>
+          <div class="course-dish">
+            Risotto <span class="course-dish-highlight">al Profumo di Mare</span>
+          </div>
+          <div class="course-sub" style="font-style: italic; color: #6d503b;">
+            Mantecato ad arte con il pescato fresco della tradizione
+          </div>
+        </div>
+
+        <!-- SECONDO & CONTORNO -->
+        <div class="course-card">
+          <span class="course-label">Il Secondo &amp; Contorno</span>
+          <div class="course-dish">
+            Filetto di Orata <span class="course-dish-highlight">in Crosta di Patate</span>
+          </div>
+          <div class="course-sub">
+            servito con fresca <strong>insalatina di finocchi all'arancia</strong>
+          </div>
+        </div>
+
+        <!-- DESSERT -->
+        <div class="course-card dessert">
+          <span class="course-label" style="color: #7c1520;">Il Dolce dello Chef</span>
+          <div class="course-dish">
+            Tortino di Panna Cotta
+          </div>
+          <div class="course-sub">
+            in vari gusti proposti con estro dal nostro <strong>Chef</strong>
+          </div>
+        </div>
+      </main>
+
+      <!-- PREZZO E PRENOTAZIONE -->
+      <footer class="footer">
+        <div class="price-box">
+          <div class="price-left">
+            <div class="price-tag-title">Menù Completo Festivo</div>
+            <div class="price-included">
+              <span>Acqua</span> e <span>Coperto</span> inclusi
+            </div>
+          </div>
+          <div class="price-right">
+            <div class="price-amount">20€</div>
+            <div class="price-person">/ persona</div>
+          </div>
+        </div>
+
+        <div class="booking-strip">
+          <div class="booking-mandatory">
+            <span class="pulse-dot"></span>
+            <span>Si richiede prenotazione</span>
+          </div>
+          <div class="contact-items">
+            <div class="contact-badge wa">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.976.58 1.96.928 3.149.928 3.182 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.768-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.287.043.087.072.188.014.303-.058.116-.087.188-.173.289l-.26.303c-.087.087-.177.182-.076.355.101.173.45 1.03 1.134 1.639.691.616 1.258.827 1.447.92.188.093.299.078.411-.05.112-.128.477-.556.604-.746.127-.19.254-.159.426-.095.173.064 1.097.517 1.285.611.188.094.314.141.36.219.046.078.046.452-.098.857z"/>
+              </svg>
+              <span>WhatsApp: 327 413 5733</span>
+            </div>
+            <div class="contact-badge">
+              <span>Tel: 080 236 9792</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="address-footer">
+          Via Nicolò Putignani, 144/A/B • Bari Centro
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    function downloadLocandina() {
+      const element = document.getElementById("locandina");
+      const btn = document.querySelector(".btn-download");
+      btn.innerHTML = "⏳ Generazione in corso...";
+      btn.style.opacity = "0.7";
+
+      html2canvas(element, {
+        scale: 2, // Alta definizione retina
+        useCORS: true,
+        backgroundColor: null
+      }).then(canvas => {
+        const link = document.createElement("a");
+        link.download = "22-Frasi-Menu-8-Dicembre.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        btn.innerHTML = "✅ Locandina Scaricata!";
+        setTimeout(() => {
+          btn.innerHTML = "📥 Salva Immagine Locandina (HD)";
+          btn.style.opacity = "1";
+        }, 3000);
+      }).catch(err => {
+        console.error(err);
+        btn.innerHTML = "❌ Errore, usa Stampa";
+      });
+    }
+  </script>
+
+</body>
+</html>
