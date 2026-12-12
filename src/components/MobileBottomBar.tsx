@@ -4,10 +4,16 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { Clock, Star, Film, Home } from "lucide-react";
 import { WhatsAppIcon } from "@/components/SocialIcons";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function MobileBottomBar() {
+  const { t } = useLanguage();
+  const whatsappMessage = t(
+    siteConfig.contact.whatsappDefaultMessage,
+    "Hi! I would like to book a table at 22 Frasi (30% WhatsApp discount)."
+  );
   const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(
-    siteConfig.contact.whatsappDefaultMessage
+    whatsappMessage
   )}`;
 
   return (
@@ -28,7 +34,7 @@ export default function MobileBottomBar() {
           className="flex-1 flex flex-col items-center justify-center py-1 px-1 rounded-xl text-[#6d5644] active:bg-[#f2e7d5] transition-colors"
         >
           <Clock className="w-4 h-4 text-[#d89d42] mb-0.5" />
-          <span className="text-[10px] font-bold text-[#8c1d28]">Menù</span>
+          <span className="text-[10px] font-bold text-[#8c1d28]">{t("Menù", "Menu")}</span>
         </Link>
 
         {/* WhatsApp Prenota (Centrale in Evidenza con badge -30%) */}
@@ -42,7 +48,7 @@ export default function MobileBottomBar() {
             -30%
           </span>
           <WhatsAppIcon className="w-3.5 h-3.5 fill-white" />
-          <span className="text-xs">Prenota</span>
+          <span className="text-xs">{t("Prenota", "Book")}</span>
         </a>
 
         {/* Esperienza Foto/Video */}
@@ -51,7 +57,7 @@ export default function MobileBottomBar() {
           className="flex-1 flex flex-col items-center justify-center py-1 px-1 rounded-xl text-[#6d5644] active:bg-[#f2e7d5] transition-colors"
         >
           <Film className="w-4 h-4 text-[#6d5644] mb-0.5" />
-          <span className="text-[10px] font-medium tracking-tight">Foto/Video</span>
+          <span className="text-[10px] font-medium tracking-tight">{t("Foto/Video", "Photos/Video")}</span>
         </Link>
 
         {/* Recensioni */}
@@ -60,7 +66,7 @@ export default function MobileBottomBar() {
           className="flex-1 flex flex-col items-center justify-center py-1 px-1 rounded-xl text-[#6d5644] active:bg-[#f2e7d5] transition-colors"
         >
           <Star className="w-4 h-4 text-[#00aa6c] mb-0.5" />
-          <span className="text-[10px] font-medium tracking-tight">Recensioni</span>
+          <span className="text-[10px] font-medium tracking-tight">{t("Recensioni", "Reviews")}</span>
         </Link>
       </div>
     </div>

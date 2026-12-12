@@ -1,19 +1,34 @@
+"use client";
+
 import { lunchFormulas } from "@/data/restaurantData";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface CompactLunchProps {
   showPdfLink?: boolean;
 }
 
+const formulaTitlesEn: Record<string, string> = {
+  "f-1": "1 First Course",
+  "f-2": "1 Vegetable Side",
+  "f-3": "1 Main Course (Fish or Meat)",
+  "f-4": "1 First Course + 1 Side",
+  "f-5": "1 Main Course + 1 Side",
+  "f-6": "1 First + 1 Main Course",
+  "f-7": "1 First + 1 Main + 1 Side",
+};
+
 export default function CompactLunchFormulas({ showPdfLink = true }: CompactLunchProps) {
+  const { lang, t } = useLanguage();
+
   return (
     <section id="formule-pranzo" className="py-2.5 sm:py-3 bg-[#f4ecdf]/75 backdrop-blur-[2px] text-[#2c1d11] relative border-b border-[#dfcfb9]/80">
       <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8">
         {/* Header: Solo "Formule Pranzo" */}
         <div className="flex items-center justify-between gap-2 mb-2">
           <h2 className="text-sm sm:text-base font-serif font-bold text-[#26170d] tracking-tight">
-            Formule Pranzo
+            {t("Formule Pranzo", "Lunch Deals")}
           </h2>
 
           {showPdfLink && (
@@ -21,7 +36,7 @@ export default function CompactLunchFormulas({ showPdfLink = true }: CompactLunc
               href="/menu"
               className="inline-flex items-center gap-0.5 text-[11px] sm:text-xs font-semibold text-[#8c1d28] hover:text-[#5a1017] underline shrink-0"
             >
-              <span>Menù PDF</span>
+              <span>{t("Menù PDF", "Menu PDF")}</span>
               <ArrowRight className="w-3 h-3" />
             </Link>
           )}
@@ -43,7 +58,7 @@ export default function CompactLunchFormulas({ showPdfLink = true }: CompactLunc
               </span>
 
               <span className="font-serif font-bold text-[#26170d] text-[11px] sm:text-xs leading-tight">
-                {formula.title}
+                {lang === "en" ? (formulaTitlesEn[formula.id] ?? formula.title) : formula.title}
               </span>
             </div>
           ))}

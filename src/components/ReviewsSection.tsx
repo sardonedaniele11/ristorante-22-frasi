@@ -4,15 +4,17 @@ import { useState } from "react";
 import { siteConfig } from "@/config/site";
 import { TripAdvisorIcon, WhatsAppIcon } from "@/components/SocialIcons";
 import { CheckCircle, ExternalLink } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function ReviewsSection() {
+  const { t } = useLanguage();
   const [activeFilter, setActiveFilter] = useState<string>("tutte");
 
   const filterOptions = [
-    { key: "tutte", label: "Tutte le Recensioni" },
-    { key: "primi", label: "Primi della Tradizione" },
-    { key: "taglieri", label: "Taglieri & Burrata" },
-    { key: "carne", label: "Bombette & Brace" },
+    { key: "tutte", label: t("Tutte le Recensioni", "All Reviews") },
+    { key: "primi", label: t("Primi della Tradizione", "Traditional First Courses") },
+    { key: "taglieri", label: t("Taglieri & Burrata", "Charcuterie & Burrata") },
+    { key: "carne", label: t("Bombette & Brace", "Bombette & Grill") },
   ];
 
   const filteredReviews = siteConfig.reviews.filter((rev) => {
@@ -43,14 +45,24 @@ export default function ReviewsSection() {
         <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e6f7f0] border border-[#a2e6cc] text-[#008755] text-[10px] sm:text-xs uppercase tracking-widest font-bold mb-2.5 shadow-xs">
             <TripAdvisorIcon className="w-3.5 h-3.5 text-[#00aa6c]" />
-            <span>Valutato Eccellente su TripAdvisor</span>
+            <span>{t("Valutato Eccellente su TripAdvisor", "Rated Excellent on TripAdvisor")}</span>
           </div>
 
           <h2 className="text-2xl sm:text-4xl font-serif font-bold text-[#26170d] tracking-tight mb-2">
-            Dicono di Noi su <span className="text-[#00aa6c] italic">TripAdvisor</span>
+            {t(
+              <>
+                Dicono di Noi su <span className="text-[#00aa6c] italic">TripAdvisor</span>
+              </>,
+              <>
+                Guest Reviews on <span className="text-[#00aa6c] italic">TripAdvisor</span>
+              </>
+            )}
           </h2>
           <p className="text-[#6d5644] text-xs sm:text-sm max-w-xl mx-auto font-light">
-            Scopri le recensioni autentiche di chi ha provato i sapori della cucina pugliese da 22 Frasi a Bari.
+            {t(
+              "Scopri le recensioni autentiche di chi ha provato i sapori della cucina pugliese da 22 Frasi a Bari.",
+              "Discover authentic reviews from guests who tasted traditional Apulian cuisine at 22 Frasi in Bari."
+            )}
           </p>
         </div>
 
@@ -73,16 +85,20 @@ export default function ReviewsSection() {
                   />
                 ))}
               </div>
-              <span className="text-[10px] sm:text-xs text-[#6d5644] mt-0.5 block">Voto Massimo 5/5</span>
+              <span className="text-[10px] sm:text-xs text-[#6d5644] mt-0.5 block">
+                {t("Voto Massimo 5/5", "Top Rating 5/5")}
+              </span>
             </div>
 
             {/* Quick stats */}
             <div className="flex flex-col items-center text-center md:border-r border-[#ebdcc8] md:pr-6">
               <span className="text-xl sm:text-3xl font-serif font-bold text-[#8c1d28]">100%</span>
               <span className="text-[10px] sm:text-xs text-[#6d5644] uppercase tracking-wider mt-0.5 font-semibold">
-                Positive
+                {t("Positive", "Positive")}
               </span>
-              <span className="text-[9px] sm:text-[11px] text-[#85705e]">Cucina &amp; Servizio</span>
+              <span className="text-[9px] sm:text-[11px] text-[#85705e]">
+                {t("Cucina & Servizio", "Food & Service")}
+              </span>
             </div>
 
             <div className="hidden md:flex flex-col items-center text-center border-r border-[#ebdcc8] pr-6">
@@ -90,7 +106,9 @@ export default function ReviewsSection() {
               <span className="text-xs text-[#6d5644] uppercase tracking-wider mt-0.5">
                 Via Putignani, 144
               </span>
-              <span className="text-[11px] text-[#85705e] mt-0.5">Nel cuore di Bari</span>
+              <span className="text-[11px] text-[#85705e] mt-0.5">
+                {t("Nel cuore di Bari", "In the heart of Bari")}
+              </span>
             </div>
 
             {/* CTA TripAdvisor */}
@@ -166,7 +184,7 @@ export default function ReviewsSection() {
 
                 <div className="flex items-center gap-1 text-[10px] text-[#008755] bg-[#e6f7f0] border border-[#a2e6cc] px-2 py-0.5 rounded-full font-medium">
                   <CheckCircle className="w-3 h-3" />
-                  <span>Verificata</span>
+                  <span>{t("Verificata", "Verified")}</span>
                 </div>
               </div>
             </div>
@@ -176,21 +194,27 @@ export default function ReviewsSection() {
         {/* Bottom CTA to WhatsApp booking */}
         <div className="text-center p-6 sm:p-8 rounded-2xl bg-white border border-[#dfcfb9] max-w-xl mx-auto shadow-xs">
           <h3 className="text-lg sm:text-xl font-serif font-bold text-[#26170d] mb-1.5">
-            Vieni a vivere l&apos;esperienza 22 Frasi
+            {t("Vieni a vivere l'esperienza 22 Frasi", "Come live the 22 Frasi experience")}
           </h3>
           <p className="text-xs text-[#6d5644] mb-4">
-            Tavoli all&apos;aperto nel cortile o nella sala interna. Prenotazione consigliata.
+            {t(
+              "Tavoli all'aperto nel cortile o nella sala interna. Prenotazione consigliata.",
+              "Outdoor courtyard or indoor dining room tables. Reservation recommended."
+            )}
           </p>
           <a
             href={`https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(
-              "Ciao! Ho letto le recensioni e vorrei prenotare un tavolo da 22 Frasi a Bari."
+              t(
+                "Ciao! Ho letto le recensioni e vorrei prenotare un tavolo da 22 Frasi a Bari.",
+                "Hi! I read your reviews and would like to book a table at 22 Frasi in Bari."
+              )
             )}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-xs transition-all"
           >
             <WhatsAppIcon className="w-4 h-4 fill-white" />
-            <span>Prenota un Tavolo su WhatsApp</span>
+            <span>{t("Prenota un Tavolo su WhatsApp", "Book a Table on WhatsApp")}</span>
           </a>
         </div>
       </div>

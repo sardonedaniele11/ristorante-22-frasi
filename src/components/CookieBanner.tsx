@@ -3,11 +3,13 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ShieldCheck, Cookie, X } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const COOKIE_CONSENT_KEY = "22frasi_cookie_consent";
 
 export default function CookieBanner() {
   const [isVisible, setIsVisible] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     // Verifica se l'utente ha già espresso una preferenza
@@ -59,7 +61,7 @@ export default function CookieBanner() {
           <div className="flex-1 space-y-1.5 sm:space-y-2">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-serif font-bold text-sm sm:text-base text-[#26170d] flex items-center gap-1.5">
-                <span>Rispettiamo la tua Privacy</span>
+                <span>{t("Rispettiamo la tua Privacy", "We Respect Your Privacy")}</span>
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
               </h3>
 
@@ -67,30 +69,53 @@ export default function CookieBanner() {
                 type="button"
                 onClick={handleNecessaryOnly}
                 className="text-[#6d5644] hover:text-[#26170d] p-1 rounded-lg transition-colors"
-                aria-label="Chiudi e accetta solo tecnici"
+                aria-label={t("Chiudi e accetta solo tecnici", "Close and accept necessary only")}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <p className="text-xs text-[#553f2e] leading-relaxed">
-              Questo sito web utilizza <strong>esclusivamente cookie tecnici essenziali</strong> al corretto
-              funzionamento della navigazione e per memorizzare le tue preferenze. Non utilizziamo cookie di
-              profilazione o marketing di terze parti. Per maggiori informazioni consulta la nostra{" "}
-              <Link
-                href="/cookie"
-                className="text-[#8c1d28] underline underline-offset-2 hover:text-[#5a1017] font-medium"
-              >
-                Cookie Policy
-              </Link>{" "}
-              e l&apos;
-              <Link
-                href="/privacy"
-                className="text-[#8c1d28] underline underline-offset-2 hover:text-[#5a1017] font-medium"
-              >
-                Informativa Privacy
-              </Link>
-              .
+              {t(
+                <>
+                  Questo sito web utilizza <strong>esclusivamente cookie tecnici essenziali</strong> al corretto
+                  funzionamento della navigazione e per memorizzare le tue preferenze. Non utilizziamo cookie di
+                  profilazione o marketing di terze parti. Per maggiori informazioni consulta la nostra{" "}
+                  <Link
+                    href="/cookie"
+                    className="text-[#8c1d28] underline underline-offset-2 hover:text-[#5a1017] font-medium"
+                  >
+                    Cookie Policy
+                  </Link>{" "}
+                  e l&apos;
+                  <Link
+                    href="/privacy"
+                    className="text-[#8c1d28] underline underline-offset-2 hover:text-[#5a1017] font-medium"
+                  >
+                    Informativa Privacy
+                  </Link>
+                  .
+                </>,
+                <>
+                  This website uses <strong>only essential technical cookies</strong> for proper navigation and to
+                  remember your preferences. We do not use third-party profiling or marketing cookies. For more
+                  information, see our{" "}
+                  <Link
+                    href="/cookie"
+                    className="text-[#8c1d28] underline underline-offset-2 hover:text-[#5a1017] font-medium"
+                  >
+                    Cookie Policy
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    href="/privacy"
+                    className="text-[#8c1d28] underline underline-offset-2 hover:text-[#5a1017] font-medium"
+                  >
+                    Privacy Policy
+                  </Link>
+                  .
+                </>
+              )}
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-2 sm:gap-3">
@@ -99,7 +124,7 @@ export default function CookieBanner() {
                 onClick={handleAccept}
                 className="px-4 py-2 rounded-xl bg-[#8c1d28] hover:bg-[#6e141e] text-white font-semibold text-xs transition-all shadow-xs"
               >
-                Accetta Tutti
+                {t("Accetta Tutti", "Accept All")}
               </button>
 
               <button
@@ -107,14 +132,14 @@ export default function CookieBanner() {
                 onClick={handleNecessaryOnly}
                 className="px-4 py-2 rounded-xl bg-[#f2e7d5] hover:bg-[#e7d8c1] text-[#26170d] border border-[#d6be9f] font-semibold text-xs transition-all"
               >
-                Solo Cookie Tecnici
+                {t("Solo Cookie Tecnici", "Necessary Only")}
               </button>
 
               <Link
                 href="/cookie"
                 className="text-xs text-[#6d5644] hover:text-[#8c1d28] underline underline-offset-2 ml-auto"
               >
-                Personalizza / Info
+                {t("Personalizza / Info", "Customize / Info")}
               </Link>
             </div>
           </div>

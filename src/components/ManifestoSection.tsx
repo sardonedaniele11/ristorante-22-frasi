@@ -1,12 +1,20 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { BookOpen, Sparkles, Utensils } from "lucide-react";
 import { WhatsAppIcon } from "@/components/SocialIcons";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function ManifestoSection() {
+  const { t } = useLanguage();
+  const whatsappMessage = t(
+    siteConfig.contact.whatsappDefaultMessage,
+    "Hi! I would like to book a table at 22 Frasi (30% WhatsApp discount)."
+  );
   const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(
-    siteConfig.contact.whatsappDefaultMessage
+    whatsappMessage
   )}`;
 
   return (
@@ -19,13 +27,20 @@ export default function ManifestoSection() {
         <div className="text-center mb-6 sm:mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f2e7d5] border border-[#d6be9f] text-[#8c1d28] text-xs uppercase tracking-widest font-semibold shadow-xs">
             <BookOpen className="w-3.5 h-3.5 text-[#8c1d28]" />
-            <span>Il Manifesto Autentico</span>
+            <span>{t("Il Manifesto Autentico", "The Authentic Manifesto")}</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-serif font-bold text-[#26170d] tracking-tight mt-3 mb-2">
-            Perché Ci Chiamiamo <span className="text-[#8c1d28] italic">22 Frasi</span>
+            {t(
+              <>
+                Perché Ci Chiamiamo <span className="text-[#8c1d28] italic">22 Frasi</span>
+              </>,
+              <>
+                Why We Are Called <span className="text-[#8c1d28] italic">22 Frasi</span>
+              </>
+            )}
           </h1>
           <p className="text-xs sm:text-sm text-[#6d5644] font-serif uppercase tracking-wider">
-            {siteConfig.subtitle} • Via Putignani 144, Bari Centro
+            {t(siteConfig.subtitle, "Traditional Apulian Cuisine")} • Via Putignani 144, Bari Centro
           </p>
         </div>
 
@@ -50,7 +65,7 @@ export default function ManifestoSection() {
               FRASI
             </h2>
             <p className="text-[10px] sm:text-xs font-sans tracking-[0.2em] uppercase text-[#6d4d31] font-bold mt-1">
-              Specialità Gastronomiche Pugliesi
+              {t("Specialità Gastronomiche Pugliesi", "Apulian Gastronomic Specialties")}
             </p>
           </div>
 
@@ -59,48 +74,49 @@ export default function ManifestoSection() {
             {/* Blocco 1 */}
             <div className="space-y-1 sm:space-y-1.5">
               <p className="text-xs sm:text-sm font-sans tracking-[0.15em] uppercase text-[#4d331e] font-medium">
-                LE FRASI SONO FORMATE DA PAROLE...
+                {t("LE FRASI SONO FORMATE DA PAROLE...", "SENTENCES ARE MADE OF WORDS...")}
               </p>
               <p className="text-2xl sm:text-3xl font-serif italic text-[#8c1d28] font-bold tracking-tight">
-                le parole sono magiche...
+                {t("le parole sono magiche...", "words are magical...")}
               </p>
               <p className="text-xs sm:text-sm font-sans tracking-[0.18em] uppercase text-[#4d331e] font-semibold pt-1">
-                HANNO UN POTERE STRABILIANTE
+                {t("HANNO UN POTERE STRABILIANTE", "THEY HAVE AN ASTONISHING POWER")}
               </p>
               <p className="text-xs sm:text-sm font-sans tracking-[0.18em] uppercase text-[#4d331e] font-semibold">
-                PER IL CUORE E PER LA MENTE...
+                {t("PER IL CUORE E PER LA MENTE...", "FOR THE HEART AND FOR THE MIND...")}
               </p>
             </div>
 
             {/* Blocco 2 - Conversare */}
             <div className="py-2 space-y-1 border-y border-[#d8be9f]/60">
               <p className="text-sm sm:text-base font-serif font-extrabold tracking-wider uppercase text-[#1f1006]">
-                CONVERSARE, SCAMBIARSI PAROLE
+                {t("CONVERSARE, SCAMBIARSI PAROLE", "CONVERSING, EXCHANGING WORDS")}
               </p>
               <p className="text-sm sm:text-base font-serif font-extrabold tracking-wider uppercase text-[#1f1006]">
-                SIGNIFICA DEDICARSI TEMPO...
+                {t("SIGNIFICA DEDICARSI TEMPO...", "MEANS DEDICATING TIME TO EACH OTHER...")}
               </p>
               <p className="text-base sm:text-lg font-serif italic text-[#8c1d28] font-medium pt-0.5">
-                tra amici... tra innamorati... in famiglia...
+                {t("tra amici... tra innamorati... in famiglia...", "among friends... among lovers... with family...")}
               </p>
             </div>
 
             {/* Blocco 3 - Sedersi a Tavola */}
             <div className="space-y-1.5 pt-1">
               <p className="text-xs sm:text-sm font-sans tracking-[0.16em] uppercase text-[#3e2716] font-bold">
-                SEDERSI AD UN TAVOLO PER MANGIARE
+                {t("SEDERSI AD UN TAVOLO PER MANGIARE", "SITTING AT A TABLE TO EAT")}
               </p>
               <p className="text-base sm:text-lg font-serif italic text-[#6d4d31]">
-                è amicizia... è famiglia...
+                {t("è amicizia... è famiglia...", "is friendship... is family...")}
               </p>
               <p className="text-lg sm:text-2xl font-serif font-extrabold tracking-widest uppercase text-[#8c1d28] py-0.5">
-                È CONDIVISIONE... È AMORE...
+                {t("È CONDIVISIONE... È AMORE...", "IT IS SHARING... IT IS LOVE...")}
               </p>
               <p className="text-xs sm:text-sm font-sans tracking-[0.14em] uppercase text-[#4d331e] font-semibold">
-                È RINGRAZIAMENTO... È SPIRITUALITÀ...
+                {t("È RINGRAZIAMENTO... È SPIRITUALITÀ...", "IT IS GRATITUDE... IT IS SPIRITUALITY...")}
               </p>
               <p className="text-base sm:text-xl font-serif font-bold text-[#1f1006]">
-                È TRADIZIONE... È CALORE... <span className="italic text-[#8c1d28] font-extrabold">e casa..!</span>
+                {t("È TRADIZIONE... È CALORE... ", "IT IS TRADITION... IT IS WARMTH... ")}
+                <span className="italic text-[#8c1d28] font-extrabold">{t("e casa..!", "and home..!")}</span>
               </p>
             </div>
 
@@ -114,45 +130,45 @@ export default function ManifestoSection() {
             {/* Blocco 4 - Nello Spazio di una Conversazione */}
             <div className="space-y-1.5">
               <p className="text-xs sm:text-sm font-sans tracking-[0.15em] uppercase text-[#4d331e] font-medium">
-                NELLO SPAZIO DI UNA CONVERSAZIONE
+                {t("NELLO SPAZIO DI UNA CONVERSAZIONE", "IN THE SPACE OF A CONVERSATION")}
               </p>
               <p className="text-xs sm:text-sm font-sans tracking-[0.15em] uppercase text-[#4d331e] font-medium">
-                INIZIANO A FLUTTUARE PAROLE.. FRASI..
+                {t("INIZIANO A FLUTTUARE PAROLE.. FRASI..", "WORDS.. SENTENCES.. BEGIN TO FLOAT")}
               </p>
               <p className="text-xl sm:text-2xl font-serif italic text-[#8c1d28] font-semibold pt-1">
-                e a me piace un sacco
+                {t("e a me piace un sacco", "and I truly love")}
               </p>
               <p className="text-base sm:text-xl font-serif font-extrabold tracking-wider uppercase text-[#1f1006]">
-                SEDERMI A TAVOLA
+                {t("SEDERMI A TAVOLA", "SITTING AT THE TABLE")}
               </p>
               <p className="text-sm sm:text-lg font-serif font-extrabold tracking-wider uppercase text-[#1f1006]">
-                A MANGIARE, BERE, CHIACCHIERARE
+                {t("A MANGIARE, BERE, CHIACCHIERARE", "EATING, DRINKING, CHATTING")}
               </p>
               <p className="text-xs sm:text-sm font-sans tracking-[0.16em] uppercase text-[#4d331e] font-semibold">
-                CON PERSONE A CUI VOGLIO BENE...
+                {t("CON PERSONE A CUI VOGLIO BENE...", "WITH PEOPLE I LOVE...")}
               </p>
             </div>
 
             {/* Blocco 5 - Condivisione */}
             <div className="pt-2 space-y-1">
               <p className="text-sm sm:text-base font-serif italic text-[#5a3a22]">
-                Vorrei che la pausa nel mio locale fosse
+                {t("Vorrei che la pausa nel mio locale fosse", "I would like a break in my bistro to be")}
               </p>
               <p className="text-2xl sm:text-4xl font-serif font-black tracking-widest uppercase text-[#8c1d28] py-1">
-                CONDIVISIONE...
+                {t("CONDIVISIONE...", "SHARING...")}
               </p>
               <p className="text-[11px] sm:text-xs font-sans tracking-[0.18em] uppercase text-[#4d331e] font-semibold">
-                LAVORATIVA, FAMILIARE, AMICHEVOLE, SENTIMENTALE,
+                {t("LAVORATIVA, FAMILIARE, AMICHEVOLE, SENTIMENTALE,", "WORK, FAMILY, FRIENDLY, ROMANTIC,")}
               </p>
               <p className="text-xl sm:text-2xl font-serif italic text-[#1f1006] font-bold">
-                divertente, piacevole...
+                {t("divertente, piacevole...", "fun, pleasant...")}
               </p>
             </div>
 
             {/* Finale - E QUINDI... 22 FRASI */}
             <div className="pt-4 border-t border-[#cfb290]/80 space-y-1">
               <p className="text-xs sm:text-sm font-sans tracking-[0.2em] uppercase text-[#6d4d31] font-bold">
-                E QUINDI...
+                {t("E QUINDI...", "AND SO...")}
               </p>
               <p className="text-3xl sm:text-5xl font-serif font-black tracking-wider text-[#8c1d28] uppercase drop-shadow-xs">
                 22 FRASI
@@ -170,7 +186,7 @@ export default function ManifestoSection() {
             className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition-all"
           >
             <WhatsAppIcon className="w-4 h-4 fill-white" />
-            <span>Prenota un Tavolo a Bari</span>
+            <span>{t("Prenota un Tavolo a Bari", "Book a Table in Bari")}</span>
           </a>
 
           <Link
@@ -178,7 +194,7 @@ export default function ManifestoSection() {
             className="inline-flex items-center gap-2 bg-white hover:bg-[#faf5ec] text-[#8c1d28] border border-[#dfcfb9] font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-xs transition-all"
           >
             <Utensils className="w-4 h-4 text-[#8c1d28]" />
-            <span>Scopri il Nostro Menù</span>
+            <span>{t("Scopri il Nostro Menù", "Explore Our Menu")}</span>
           </Link>
         </div>
       </div>

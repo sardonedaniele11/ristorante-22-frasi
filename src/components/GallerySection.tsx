@@ -4,8 +4,10 @@ import { useState } from "react";
 import Image from "next/image";
 import { allGalleryPhotos, GalleryPhoto } from "@/data/restaurantData";
 import { Utensils, MapPin, X, ChevronLeft, ChevronRight, Maximize2, Sparkles, Film, VolumeX } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function GallerySection() {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<"food" | "location" | "video">("food");
   const [activeCategory, setActiveCategory] = useState<string>("tutti");
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
@@ -13,17 +15,23 @@ export default function GallerySection() {
   const galleryVideos = [
     {
       id: "v-1",
-      title: "Creazioni & Piatti dello Chef",
-      category: "Cucina",
-      description: "La preparazione accurata e la dedizione per le materie prime fresche nel bistrò di Via Putignani.",
+      title: t("Creazioni & Piatti dello Chef", "Chef's Creations & Dishes"),
+      category: t("Cucina", "Kitchen"),
+      description: t(
+        "La preparazione accurata e la dedizione per le materie prime fresche nel bistrò di Via Putignani.",
+        "Careful preparation and dedication to fresh local ingredients in our Via Putignani bistro."
+      ),
       src: "/videos/video-bistro-1.mp4",
       poster: "/videos/video-bistro-1-poster.jpg",
     },
     {
       id: "v-2",
-      title: "Bombette Pugliesi Artigianali",
-      category: "Tradizione",
-      description: "Involtini di carne fresca preparati a regola d'arte e pronti per la cottura sulla brace.",
+      title: t("Bombette Pugliesi Artigianali", "Artisanal Apulian Bombette"),
+      category: t("Tradizione", "Tradition"),
+      description: t(
+        "Involtini di carne fresca preparati a regola d'arte e pronti per la cottura sulla brace.",
+        "Fresh meat rolls expertly prepared and ready for the charcoal grill."
+      ),
       src: "/videos/video-bistro-2.mp4",
       poster: "/videos/video-bistro-2-poster.jpg",
     },
@@ -70,15 +78,25 @@ export default function GallerySection() {
         <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f2e7d5] border border-[#d6be9f] text-[#8c1d28] text-[10px] sm:text-xs uppercase tracking-widest font-bold mb-2.5 shadow-xs">
             <Sparkles className="w-3 h-3 text-[#d89d42]" />
-            <span>Foto &amp; Video Ufficiali 22 Frasi</span>
+            <span>{t("Foto & Video Ufficiali 22 Frasi", "Official 22 Frasi Photos & Videos")}</span>
           </div>
 
           <h2 className="text-2xl sm:text-4xl font-serif font-bold text-[#26170d] tracking-tight mb-2">
-            I Nostri <span className="text-[#8c1d28] italic">Piatti &amp; La Location</span>
+            {t(
+              <>
+                I Nostri <span className="text-[#8c1d28] italic">Piatti &amp; La Location</span>
+              </>,
+              <>
+                Our <span className="text-[#8c1d28] italic">Dishes &amp; Venue</span>
+              </>
+            )}
           </h2>
 
           <p className="text-xs sm:text-sm text-[#6d5644] font-light leading-relaxed max-w-xl mx-auto">
-            Scopri le creazioni autentiche della cucina barese e la bellezza del nostro locale e del giardino all&apos;aperto in Via Putignani.
+            {t(
+              "Scopri le creazioni autentiche della cucina barese e la bellezza del nostro locale e del giardino all'aperto in Via Putignani.",
+              "Discover authentic Bari culinary creations and the charm of our dining room and outdoor courtyard on Via Putignani."
+            )}
           </p>
         </div>
 
@@ -97,7 +115,7 @@ export default function GallerySection() {
               }`}
             >
               <Utensils className="w-3.5 h-3.5 shrink-0" />
-              <span>Piatti ({allGalleryPhotos.filter((p) => p.type === "food").length})</span>
+              <span>{t("Piatti", "Dishes")} ({allGalleryPhotos.filter((p) => p.type === "food").length})</span>
             </button>
 
             <button
@@ -145,7 +163,7 @@ export default function GallerySection() {
                     : "bg-white text-[#6d5644] border border-[#dfcfb9] hover:border-[#8c1d28] hover:text-[#8c1d28]"
                 }`}
               >
-                {cat === "tutti" ? "Tutte le foto" : cat}
+                {cat === "tutti" ? t("Tutte le foto", "All photos") : cat}
               </button>
             ))}
           </div>

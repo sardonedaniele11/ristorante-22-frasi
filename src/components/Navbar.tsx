@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
+import { useLanguage } from "@/context/LanguageContext";
 import {
   Phone,
   Menu,
@@ -18,6 +19,7 @@ import {
   ExternalLink,
   Sparkles,
   Home,
+  Globe,
 } from "lucide-react";
 import {
   InstagramIcon,
@@ -29,50 +31,56 @@ import {
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+  const { lang, setLang, t } = useLanguage();
+
+  const whatsappMessage = t(
+    siteConfig.contact.whatsappDefaultMessage,
+    "Hi! I would like to book a table at 22 Frasi (30% WhatsApp discount)."
+  );
 
   const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(
-    siteConfig.contact.whatsappDefaultMessage
+    whatsappMessage
   )}`;
 
   const navItems = [
     {
       title: "Home",
-      subtitle: "Bistrò, accoglienza & formule",
+      subtitle: t("Bistrò, accoglienza & formule", "Bistro, hospitality & lunch deals"),
       href: "/",
       icon: Home,
       iconColor: "text-[#d89d42]",
       badge: null,
     },
     {
-      title: "Menù & Formule Pranzo",
-      subtitle: "Formule da 7€ & Menù completi in PDF",
+      title: t("Menù & Formule Pranzo", "Menu & Lunch Deals"),
+      subtitle: t("Formule da 7€ & Menù completi in PDF", "Lunch deals from €7 & full PDF menus"),
       href: "/menu",
       icon: Utensils,
       iconColor: "text-[#8c1d28]",
-      badge: "PDF Ufficiali",
+      badge: t("PDF Ufficiali", "Official PDF"),
       badgeBg: "bg-[#8c1d28] text-white",
     },
     {
-      title: "Storia di 22 Frasi",
-      subtitle: "Il manifesto e il significato del bistrò",
+      title: t("Storia di 22 Frasi", "Our Story"),
+      subtitle: t("Il manifesto e il significato del bistrò", "The manifesto and meaning of the bistro"),
       href: "/storia",
       icon: BookOpen,
       iconColor: "text-[#a0742d]",
-      badge: "Manifesto",
+      badge: t("Manifesto", "Manifesto"),
       badgeBg: "bg-[#f3e7d3] text-[#8c1d28] border border-[#d8be9f]",
     },
     {
-      title: "Vivi l'Esperienza",
-      subtitle: "Video reel bombette & galleria del locale",
+      title: t("Vivi l'Esperienza", "Experience"),
+      subtitle: t("Video reel bombette & galleria del locale", "Bombette video reels & venue gallery"),
       href: "/esperienza",
       icon: Film,
       iconColor: "text-[#1d6b56]",
-      badge: "Video & Foto",
+      badge: t("Video & Foto", "Video & Photos"),
       badgeBg: "bg-[#e2f1ec] text-[#165544] border border-[#a8d5c8]",
     },
     {
-      title: "Recensioni Clienti",
-      subtitle: "5.0 ★ Eccellenza su TripAdvisor",
+      title: t("Recensioni Clienti", "Guest Reviews"),
+      subtitle: t("5.0 ★ Eccellenza su TripAdvisor", "5.0 ★ Excellence on TripAdvisor"),
       href: "/recensioni",
       icon: Star,
       iconColor: "text-[#00aa6c]",
@@ -80,7 +88,7 @@ export default function Navbar() {
       badgeBg: "bg-[#e6f7f0] text-[#008755] border border-[#a2e6cc]",
     },
     {
-      title: "Dove Siamo & Orari",
+      title: t("Dove Siamo & Orari", "Location & Hours"),
       subtitle: "Via Nicolò Putignani 144, Bari Centro",
       href: "/#orari-e-contatti",
       icon: MapPin,
@@ -109,13 +117,13 @@ export default function Navbar() {
                 22 FRASI
               </span>
               <span className="text-[9px] sm:text-[11px] text-[#8c1d28] font-semibold tracking-tight font-sans mt-0.5">
-                {siteConfig.subtitle}
+                {t(siteConfig.subtitle, "Traditional Apulian Cuisine")}
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-6 text-sm font-medium tracking-wide">
+          <nav className="hidden lg:flex items-center space-x-5 text-sm font-medium tracking-wide">
             <Link
               href="/"
               className={`transition-colors ${
@@ -131,7 +139,7 @@ export default function Navbar() {
                 pathname === "/menu" ? "text-[#8c1d28]" : "text-[#6d5644] hover:text-[#8c1d28]"
               }`}
             >
-              <span>Menù &amp; Pranzo</span>
+              <span>{t("Menù & Pranzo", "Menu & Lunch")}</span>
               <span className="px-1.5 py-0.5 rounded text-[10px] bg-[#8c1d28] text-white font-mono uppercase tracking-wider shadow-xs">
                 PDF
               </span>
@@ -143,7 +151,7 @@ export default function Navbar() {
                 pathname === "/storia" ? "text-[#8c1d28] font-bold" : "text-[#4a3424] hover:text-[#8c1d28]"
               }`}
             >
-              Storia di 22 Frasi
+              {t("Storia di 22 Frasi", "Our Story")}
             </Link>
 
             <Link
@@ -152,9 +160,9 @@ export default function Navbar() {
                 pathname === "/esperienza" ? "text-[#8c1d28] font-bold" : "text-[#4a3424] hover:text-[#8c1d28]"
               }`}
             >
-              <span>Vivi l&apos;Esperienza</span>
+              <span>{t("Vivi l'Esperienza", "Experience")}</span>
               <span className="px-1.5 py-0.5 rounded text-[9px] bg-[#eef6f2] border border-[#a8d5c8] text-[#165544] font-semibold uppercase">
-                Video &amp; Foto
+                {t("Video & Foto", "Video & Photos")}
               </span>
             </Link>
 
@@ -164,7 +172,7 @@ export default function Navbar() {
                 pathname === "/recensioni" ? "text-[#8c1d28] font-bold" : "text-[#4a3424] hover:text-[#8c1d28]"
               }`}
             >
-              <span>Recensioni</span>
+              <span>{t("Recensioni", "Reviews")}</span>
               <span className="px-1.5 py-0.5 rounded text-[10px] bg-[#00aa6c]/15 border border-[#00aa6c]/30 text-[#008755] font-bold">
                 5.0 ★
               </span>
@@ -174,18 +182,50 @@ export default function Navbar() {
               href="/#orari-e-contatti"
               className="text-[#4a3424] hover:text-[#8c1d28] transition-colors"
             >
-              Orari &amp; Contatti
+              {t("Orari & Contatti", "Hours & Contact")}
             </Link>
           </nav>
 
-          {/* Quick Social & Action buttons */}
-          <div className="hidden sm:flex items-center space-x-3">
+          {/* Quick Social & Action buttons + Language Switcher */}
+          <div className="hidden sm:flex items-center space-x-2.5">
+            {/* Language Switcher IT / EN */}
+            <div
+              role="group"
+              aria-label={t("Seleziona lingua", "Select language")}
+              className="inline-flex items-center rounded-full bg-[#f4ecdf] border border-[#dfcfb9] p-0.5 text-[11px] font-bold"
+            >
+              <button
+                type="button"
+                onClick={() => setLang("it")}
+                className={`px-2 py-1 rounded-full transition-all cursor-pointer ${
+                  lang === "it"
+                    ? "bg-[#8c1d28] text-white shadow-xs"
+                    : "text-[#6d5644] hover:text-[#26170d]"
+                }`}
+                aria-pressed={lang === "it"}
+              >
+                IT
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang("en")}
+                className={`px-2 py-1 rounded-full transition-all cursor-pointer ${
+                  lang === "en"
+                    ? "bg-[#8c1d28] text-white shadow-xs"
+                    : "text-[#6d5644] hover:text-[#26170d]"
+                }`}
+                aria-pressed={lang === "en"}
+              >
+                EN
+              </button>
+            </div>
+
             <a
               href={siteConfig.contact.tripadvisor}
               target="_blank"
               rel="noopener noreferrer"
               className="p-2.5 rounded-full text-[#6d5644] hover:text-[#00aa6c] hover:bg-[#f3ecdf] transition-colors border border-transparent hover:border-[#dfcfb9]"
-              title="TripAdvisor 5.0 - Recensioni Verificate"
+              title={t("TripAdvisor 5.0 - Recensioni Verificate", "TripAdvisor 5.0 - Verified Reviews")}
             >
               <TripAdvisorIcon className="w-4 h-4" />
             </a>
@@ -200,19 +240,30 @@ export default function Navbar() {
                 -30%
               </span>
               <WhatsAppIcon className="w-4 h-4 fill-white" />
-              <span>Prenota Tavolo</span>
+              <span>{t("Prenota Tavolo", "Book Table")}</span>
             </a>
           </div>
 
-          {/* Mobile Actions: WhatsApp Icon + Stylized Animated Menu Toggle */}
-          <div className="flex lg:hidden items-center gap-2">
+          {/* Mobile Actions: Language Toggle + WhatsApp Icon + Stylized Animated Menu Toggle */}
+          <div className="flex lg:hidden items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setLang(lang === "it" ? "en" : "it")}
+              className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white border border-[#dfcfb9] text-[#26170d] hover:bg-[#f5eeea] text-xs font-bold shadow-xs active:scale-95 transition-all"
+              aria-label={t("Passa a Inglese", "Switch to Italian")}
+              title={t("Passa a Inglese", "Switch to Italian")}
+            >
+              <Globe className="w-3.5 h-3.5 text-[#8c1d28]" />
+              <span>{lang === "it" ? "EN" : "IT"}</span>
+            </button>
+
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs active:scale-95 transition-all"
-              title="Prenota su WhatsApp"
-              aria-label="Prenota su WhatsApp"
+              title={t("Prenota su WhatsApp", "Book on WhatsApp")}
+              aria-label={t("Prenota su WhatsApp", "Book on WhatsApp")}
             >
               <WhatsAppIcon className="w-4 h-4 fill-white" />
             </a>
@@ -224,17 +275,17 @@ export default function Navbar() {
                   ? "bg-[#8c1d28] border-rose-700 text-white shadow-md"
                   : "bg-white border-[#dfcfb9] text-[#26170d] hover:bg-[#f5eeea]"
               }`}
-              aria-label={isOpen ? "Chiudi menu" : "Apri menu"}
+              aria-label={isOpen ? t("Chiudi menu", "Close menu") : t("Apri menu", "Open menu")}
             >
               {isOpen ? (
                 <>
                   <X className="w-4 h-4 text-white animate-in spin-in-90 duration-200" />
-                  <span className="font-sans font-bold">Chiudi</span>
+                  <span className="font-sans font-bold">{t("Chiudi", "Close")}</span>
                 </>
               ) : (
                 <>
                   <Menu className="w-4 h-4 text-[#8c1d28]" />
-                  <span className="font-sans font-bold">Menù</span>
+                  <span className="font-sans font-bold">{t("Menù", "Menu")}</span>
                 </>
               )}
             </button>
@@ -349,10 +400,10 @@ export default function Navbar() {
                 </div>
                 <div>
                   <span className="block font-bold text-sm leading-tight">
-                    Prenota un Tavolo su WhatsApp
+                    {t("Prenota un Tavolo su WhatsApp", "Book a Table on WhatsApp")}
                   </span>
                   <span className="block text-[10px] text-emerald-100 font-light">
-                    Risposta rapida per pranzo o cena
+                    {t("Risposta rapida per pranzo o cena", "Quick reply for lunch or dinner")}
                   </span>
                 </div>
               </div>
@@ -405,7 +456,7 @@ export default function Navbar() {
               >
                 <Phone className="w-4 h-4 text-[#8c1d28] group-hover:scale-110 transition-transform" />
                 <span className="text-[9px] text-[#6d5644] mt-1 font-medium group-hover:text-[#26170d]">
-                  Chiama
+                  {t("Chiama", "Call")}
                 </span>
               </a>
             </div>

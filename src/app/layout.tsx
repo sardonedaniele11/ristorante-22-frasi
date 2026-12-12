@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import CookieBanner from "@/components/CookieBanner";
+import { LanguageProvider } from "@/context/LanguageContext";
 import { siteConfig } from "@/config/site";
 
 const geistSans = Geist({
@@ -197,8 +198,10 @@ export default function RootLayout({
         className="min-h-full flex flex-col bg-[#fbf8f2] text-[#26170d]"
         style={{ colorScheme: "light" }}
       >
-        {children}
-        <CookieBanner />
+        <LanguageProvider>
+          {children}
+          <CookieBanner />
+        </LanguageProvider>
       </body>
     </html>
   );

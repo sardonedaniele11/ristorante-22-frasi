@@ -1,10 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { InstagramIcon, FacebookIcon, WhatsAppIcon, TripAdvisorIcon } from "@/components/SocialIcons";
 import { MapPin, Phone, Clock } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="bg-[#f2e9dc] border-t border-[#dfcfb9] text-[#26170d] py-10 sm:py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -20,7 +24,10 @@ export default function Footer() {
               />
             </div>
             <p className="text-xs text-[#6d5644] leading-relaxed mb-4">
-              Cucina caratteristica pugliese nel cuore di Bari. Formule pranzo veloci da 7€, carni alla brace, piatti autentici baresi e cortile dehor esterno.
+              {t(
+                "Cucina caratteristica pugliese nel cuore di Bari. Formule pranzo veloci da 7€, carni alla brace, piatti autentici baresi e cortile dehor esterno.",
+                "Traditional Apulian cuisine in the heart of Bari. Quick lunch deals from €7, charcoal-grilled meats, authentic Bari dishes and outdoor courtyard."
+              )}
             </p>
             <div className="flex items-center space-x-3 text-[#6d5644]">
               <a
@@ -56,32 +63,32 @@ export default function Footer() {
           {/* Navigazione */}
           <div>
             <h4 className="font-serif font-bold text-sm text-[#26170d] mb-3 uppercase tracking-wider">
-              Pagine
+              {t("Pagine", "Pages")}
             </h4>
             <ul className="space-y-2 text-xs text-[#6d5644]">
               <li>
                 <Link href="/" className="hover:text-[#8c1d28] transition-colors">
-                  Home (Bistrò &amp; Formule)
+                  {t("Home (Bistrò & Formule)", "Home (Bistro & Lunch Deals)")}
                 </Link>
               </li>
               <li>
                 <Link href="/menu" className="hover:text-[#8c1d28] transition-colors">
-                  Menù &amp; Flyer PDF
+                  {t("Menù & Flyer PDF", "Menu & PDF Flyers")}
                 </Link>
               </li>
               <li>
                 <Link href="/storia" className="hover:text-[#8c1d28] transition-colors">
-                  Storia di 22 Frasi (Manifesto)
+                  {t("Storia di 22 Frasi (Manifesto)", "Our Story (Manifesto)")}
                 </Link>
               </li>
               <li>
                 <Link href="/esperienza" className="hover:text-[#8c1d28] transition-colors">
-                  Vivi l&apos;Esperienza (Video &amp; Foto)
+                  {t("Vivi l'Esperienza (Video & Foto)", "Experience (Video & Photos)")}
                 </Link>
               </li>
               <li>
                 <Link href="/recensioni" className="hover:text-[#8c1d28] transition-colors">
-                  Recensioni TripAdvisor 5.0 ★
+                  {t("Recensioni TripAdvisor 5.0 ★", "TripAdvisor Reviews 5.0 ★")}
                 </Link>
               </li>
             </ul>
@@ -91,16 +98,16 @@ export default function Footer() {
           <div>
             <h4 className="font-serif font-bold text-sm text-[#26170d] mb-3 uppercase tracking-wider flex items-center gap-1.5">
               <Clock className="w-4 h-4 text-[#8c1d28]" />
-              <span>Orari Bistrò</span>
+              <span>{t("Orari Bistrò", "Opening Hours")}</span>
             </h4>
             <ul className="space-y-1.5 text-xs text-[#6d5644]">
               <li className="flex justify-between">
-                <span>Lun – Sab:</span>
+                <span>{t("Lun – Sab:", "Mon – Sat:")}</span>
                 <span className="font-mono text-[#26170d]">11:30–15:30 / 19:30–23:30</span>
               </li>
               <li className="flex justify-between">
-                <span>Domenica:</span>
-                <span className="text-red-700 font-semibold">Chiuso</span>
+                <span>{t("Domenica:", "Sunday:")}</span>
+                <span className="text-red-700 font-semibold">{t("Chiuso", "Closed")}</span>
               </li>
             </ul>
           </div>
@@ -108,7 +115,7 @@ export default function Footer() {
           {/* Contatti Rapidi */}
           <div>
             <h4 className="font-serif font-bold text-sm text-[#26170d] mb-3 uppercase tracking-wider">
-              Contatti &amp; Dove Siamo
+              {t("Contatti & Dove Siamo", "Contact & Location")}
             </h4>
             <ul className="space-y-2 text-xs text-[#6d5644]">
               <li className="flex items-start gap-2">
@@ -139,10 +146,10 @@ export default function Footer() {
         <div className="pt-6 border-t border-[#dfcfb9] text-[11px] text-[#6d5644] flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="text-center md:text-left space-y-1">
             <p className="font-semibold text-[#26170d]">
-              © {new Date().getFullYear()} {siteConfig.legal.ragioneSociale} • Insegna &ldquo;22 Frasi&rdquo;
+              © {new Date().getFullYear()} {siteConfig.legal.ragioneSociale} • {t('Insegna "22 Frasi"', 'Brand "22 Frasi"')}
             </p>
             <p className="text-[10px] text-[#85705e]">
-              Sede: {siteConfig.legal.sedeLegale} • P.IVA: <span className="font-mono font-semibold text-[#26170d]">{siteConfig.legal.piva}</span> • PEC: {siteConfig.legal.pec}
+              {t("Sede:", "Address:")} {siteConfig.legal.sedeLegale} • {t("P.IVA:", "VAT:")} <span className="font-mono font-semibold text-[#26170d]">{siteConfig.legal.piva}</span> • PEC: {siteConfig.legal.pec}
             </p>
           </div>
 
@@ -156,7 +163,7 @@ export default function Footer() {
             </Link>
             <span className="text-[#dfcfb9]">•</span>
             <Link href="/termini" className="hover:text-[#8c1d28] underline underline-offset-2 transition-colors">
-              Termini &amp; Note Legali
+              {t("Termini & Note Legali", "Terms & Legal Notes")}
             </Link>
           </div>
         </div>
