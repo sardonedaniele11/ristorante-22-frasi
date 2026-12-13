@@ -77,6 +77,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/31-dicembre" className="hover:text-[#8c1d28] font-semibold text-[#8c1d28] transition-colors">
+                  {t("Panzerotti 31 Dicembre (Asporto)", "Dec 31st Panzerotti (Takeaway)")}
+                </Link>
+              </li>
+              <li>
                 <Link href="/storia" className="hover:text-[#8c1d28] transition-colors">
                   {t("Storia di 22 Frasi (Manifesto)", "Our Story (Manifesto)")}
                 </Link>

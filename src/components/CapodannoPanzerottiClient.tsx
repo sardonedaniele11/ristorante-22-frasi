@@ -13,16 +13,11 @@ import { useLanguage } from "@/context/LanguageContext";
 export default function CapodannoPanzerottiClient() {
   const { t } = useLanguage();
   const [quantity, setQuantity] = useState<string>("6");
-  const [mode, setMode] = useState<"asporto" | "tavolo">("asporto");
   const [timeSlot, setTimeSlot] = useState<string>("20:00");
 
   const bookingMessage = t(
-    `Ciao! Vorrei prenotare ${quantity} panzerotti per la cena del 31 Dicembre (Vigilia di Capodanno) da 22 Frasi.\nModalità: ${
-      mode === "asporto" ? "Ritiro d'asporto" : "Cena al tavolo"
-    }\nOrario indicato: ${timeSlot}`,
-    `Hi! I would like to book ${quantity} panzerotti for New Year's Eve dinner on December 31st at 22 Frasi.\nOption: ${
-      mode === "asporto" ? "Takeaway pickup" : "Dine-in table"
-    }\nPreferred time: ${timeSlot}`
+    `Ciao! Vorrei prenotare ${quantity} panzerotti (solo ritiro d'asporto) per il 31 Dicembre (Vigilia di Capodanno) da 22 Frasi.\nOrario di ritiro indicato: ${timeSlot}`,
+    `Hi! I would like to book ${quantity} panzerotti (takeaway pickup only) for December 31st (New Year's Eve) at 22 Frasi.\nPreferred pickup time: ${timeSlot}`
   );
 
   const whatsappBookingUrl = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(
@@ -55,8 +50,8 @@ export default function CapodannoPanzerottiClient() {
               <Calendar className="w-4 h-4 text-[#8c1d28]" />
               <span>
                 {t(
-                  "Giovedì 31 Dicembre 2026 • Cena della Vigilia",
-                  "Thursday December 31, 2026 • New Year's Eve Dinner"
+                  "Giovedì 31 Dicembre 2026 • Solo Ritiro d'Asporto",
+                  "Thursday December 31, 2026 • Takeaway Pickup Only"
                 )}
               </span>
             </p>
@@ -73,7 +68,7 @@ export default function CapodannoPanzerottiClient() {
                 {t("22 Frasi • Cucina Caratteristica Pugliese", "22 Frasi • Traditional Apulian Cuisine")}
               </span>
               <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#1f1208]">
-                {t("Prenotazione Panzerotti Vigilia di Capodanno", "New Year's Eve Panzerotti Reservation")}
+                {t("Prenotazione Panzerotti d'Asporto • Vigilia di Capodanno", "New Year's Eve Takeaway Panzerotti Reservation")}
               </h2>
             </div>
 
@@ -101,7 +96,7 @@ export default function CapodannoPanzerottiClient() {
                   <span>{t("Prenota i Tuoi Panzerotti dal Sito", "Book Your Panzerotti Online")}</span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-[11px] font-bold uppercase tracking-wider text-[#6d4d31] mb-1">
                       {t("Quantità", "Quantity")}
@@ -122,23 +117,9 @@ export default function CapodannoPanzerottiClient() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-[#6d4d31] mb-1">
-                      {t("Modalità", "Option")}
-                    </label>
-                    <select
-                      value={mode}
-                      onChange={(e) => setMode(e.target.value as "asporto" | "tavolo")}
-                      className="w-full rounded-xl border border-[#dfcfb9] bg-white px-3 py-2 text-sm font-semibold text-[#26170d] focus:outline-none focus:border-[#8c1d28]"
-                    >
-                      <option value="asporto">{t("Ritiro d'Asporto", "Takeaway Pickup")}</option>
-                      <option value="tavolo">{t("Cena al Tavolo", "Dine-in Table")}</option>
-                    </select>
-                  </div>
-
-                  <div>
                     <label className="block text-[11px] font-bold uppercase tracking-wider text-[#6d4d31] mb-1 flex items-center gap-1">
                       <Clock className="w-3 h-3 text-[#8c1d28]" />
-                      <span>{t("Orario", "Time")}</span>
+                      <span>{t("Orario di Ritiro (Solo Asporto)", "Pickup Time (Takeaway Only)")}</span>
                     </label>
                     <select
                       value={timeSlot}

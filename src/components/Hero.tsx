@@ -64,14 +64,28 @@ export default function Hero() {
           )}
         </p>
 
-        {/* Promo Badge Sconto 30% Prenotazione WhatsApp */}
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8c1d28] text-white text-[11px] sm:text-xs font-bold tracking-wide mb-2.5 shadow-sm border border-[#d89d42]/60 animate-bounce">
-          <span>
-            {t(
-              "🔥 Sconto 30% prenotando direttamente su WhatsApp!",
-              "🔥 30% OFF when booking directly on WhatsApp!"
-            )}
-          </span>
+        {/* Promo Badge Sconto 30% Prenotazione WhatsApp + Banner 31 Dicembre */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-2.5">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8c1d28] text-white text-[11px] sm:text-xs font-bold tracking-wide shadow-sm border border-[#d89d42]/60 animate-bounce">
+            <span>
+              {t(
+                "🔥 Sconto 30% prenotando direttamente su WhatsApp!",
+                "🔥 30% OFF when booking directly on WhatsApp!"
+              )}
+            </span>
+          </div>
+
+          <Link
+            href="/31-dicembre"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#24140b] hover:bg-[#382012] text-[#f0c265] text-[11px] sm:text-xs font-bold tracking-wide shadow-sm border border-[#c69238] transition-all hover:scale-105"
+          >
+            <span>
+              {t(
+                "✨ 31 Dicembre: Prenota i Panzerotti (Solo Asporto) →",
+                "✨ Dec 31st: Book Panzerotti (Takeaway Only) →"
+              )}
+            </span>
+          </Link>
         </div>
 
         {/* Fast Action Buttons: Prenota (-30%), Menù PDF, Dove Siamo, Instagram, Facebook */}

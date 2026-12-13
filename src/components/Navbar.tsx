@@ -61,6 +61,15 @@ export default function Navbar() {
       badgeBg: "bg-[#8c1d28] text-white",
     },
     {
+      title: t("Panzerotti 31 Dicembre", "Dec 31st Panzerotti"),
+      subtitle: t("Vigilia di Capodanno • Solo Asporto", "New Year's Eve • Takeaway Only"),
+      href: "/31-dicembre",
+      icon: Sparkles,
+      iconColor: "text-[#d89d42]",
+      badge: t("31 Dic", "Dec 31"),
+      badgeBg: "bg-[#24140b] text-[#f0c265] border border-[#c69238]",
+    },
+    {
       title: t("Storia di 22 Frasi", "Our Story"),
       subtitle: t("Il manifesto e il significato del bistrò", "The manifesto and meaning of the bistro"),
       href: "/storia",
@@ -142,6 +151,18 @@ export default function Navbar() {
               <span>{t("Menù & Pranzo", "Menu & Lunch")}</span>
               <span className="px-1.5 py-0.5 rounded text-[10px] bg-[#8c1d28] text-white font-mono uppercase tracking-wider shadow-xs">
                 PDF
+              </span>
+            </Link>
+
+            <Link
+              href="/31-dicembre"
+              className={`transition-colors font-bold flex items-center gap-1.5 ${
+                pathname === "/31-dicembre" ? "text-[#8c1d28]" : "text-[#4a3424] hover:text-[#8c1d28]"
+              }`}
+            >
+              <span>{t("31 Dicembre", "Dec 31st")}</span>
+              <span className="px-1.5 py-0.5 rounded text-[9px] bg-[#24140b] text-[#f0c265] border border-[#c69238] font-bold uppercase">
+                {t("Panzerotti", "Takeaway")}
               </span>
             </Link>
 
