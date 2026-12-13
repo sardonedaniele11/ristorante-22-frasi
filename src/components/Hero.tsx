@@ -81,8 +81,8 @@ export default function Hero() {
           >
             <span>
               {t(
-                "✨ 31 Dicembre: Prenota i Panzerotti (Solo Asporto) →",
-                "✨ Dec 31st: Book Panzerotti (Takeaway Only) →"
+                "✨ 31 Dicembre: Panzerotti d'Asporto (A breve) →",
+                "✨ Dec 31st: Takeaway Panzerotti (Coming soon) →"
               )}
             </span>
           </Link>

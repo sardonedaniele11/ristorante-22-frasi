@@ -1,28 +1,15 @@
 "use client";
 
-import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import MobileBottomBar from "@/components/MobileBottomBar";
 import { siteConfig } from "@/config/site";
 import { Sparkles, Calendar, MapPin, Phone, Download, Utensils, Clock } from "lucide-react";
-import { WhatsAppIcon } from "@/components/SocialIcons";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function CapodannoPanzerottiClient() {
   const { t } = useLanguage();
-  const [quantity, setQuantity] = useState<string>("6");
-  const [timeSlot, setTimeSlot] = useState<string>("20:00");
-
-  const bookingMessage = t(
-    `Ciao! Vorrei prenotare ${quantity} panzerotti (solo ritiro d'asporto) per il 31 Dicembre (Vigilia di Capodanno) da 22 Frasi.\nOrario di ritiro indicato: ${timeSlot}`,
-    `Hi! I would like to book ${quantity} panzerotti (takeaway pickup only) for December 31st (New Year's Eve) at 22 Frasi.\nPreferred pickup time: ${timeSlot}`
-  );
-
-  const whatsappBookingUrl = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(
-    bookingMessage
-  )}`;
 
   return (
     <div className="min-h-screen bg-[#fbf8f2] text-[#26170d] flex flex-col font-sans selection:bg-[#d89d42] selection:text-white">
@@ -89,62 +76,28 @@ export default function CapodannoPanzerottiClient() {
                 </p>
               </div>
 
-              {/* Configuratore rapido prenotazione tramite sito */}
-              <div className="p-5 rounded-2xl bg-[#fffaf3] border border-[#c69238]/60 shadow-xs text-left space-y-4">
-                <div className="flex items-center gap-2 text-[#8c1d28] font-serif font-bold text-sm sm:text-base justify-center">
-                  <Utensils className="w-4 h-4" />
-                  <span>{t("Prenota i Tuoi Panzerotti dal Sito", "Book Your Panzerotti Online")}</span>
+              {/* Stato prenotazione: non ancora attiva */}
+              <div className="p-5 rounded-2xl bg-[#fffaf3] border border-[#c69238]/60 shadow-xs text-center space-y-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f2e7d5] border border-[#d6be9f] text-[#8c1d28] text-xs font-bold uppercase tracking-wider">
+                  <Clock className="w-3.5 h-3.5" />
+                  <span>{t("Prenotazioni non ancora attive", "Reservations not open yet")}</span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-[#6d4d31] mb-1">
-                      {t("Quantità", "Quantity")}
-                    </label>
-                    <select
-                      value={quantity}
-                      onChange={(e) => setQuantity(e.target.value)}
-                      className="w-full rounded-xl border border-[#dfcfb9] bg-white px-3 py-2 text-sm font-semibold text-[#26170d] focus:outline-none focus:border-[#8c1d28]"
-                    >
-                      <option value="2">2 {t("panzerotti", "panzerotti")}</option>
-                      <option value="4">4 {t("panzerotti", "panzerotti")}</option>
-                      <option value="6">6 {t("panzerotti", "panzerotti")}</option>
-                      <option value="8">8 {t("panzerotti", "panzerotti")}</option>
-                      <option value="10">10 {t("panzerotti", "panzerotti")}</option>
-                      <option value="12">12 {t("panzerotti", "panzerotti")}</option>
-                      <option value="15+">15+ {t("(da concordare)", "(custom)")}</option>
-                    </select>
-                  </div>
+                <p className="text-xs sm:text-sm text-[#553e2d] max-w-md mx-auto leading-relaxed">
+                  {t(
+                    "Le prenotazioni online per i panzerotti d'asporto del 31 Dicembre verranno attivate a breve su questa pagina.",
+                    "Online reservations for December 31st takeaway panzerotti will open soon on this page."
+                  )}
+                </p>
 
-                  <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-[#6d4d31] mb-1 flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-[#8c1d28]" />
-                      <span>{t("Orario di Ritiro (Solo Asporto)", "Pickup Time (Takeaway Only)")}</span>
-                    </label>
-                    <select
-                      value={timeSlot}
-                      onChange={(e) => setTimeSlot(e.target.value)}
-                      className="w-full rounded-xl border border-[#dfcfb9] bg-white px-3 py-2 text-sm font-semibold text-[#26170d] focus:outline-none focus:border-[#8c1d28]"
-                    >
-                      <option value="19:30">19:30</option>
-                      <option value="20:00">20:00</option>
-                      <option value="20:30">20:30</option>
-                      <option value="21:00">21:00</option>
-                      <option value="21:30">21:30</option>
-                      <option value="22:00">22:00</option>
-                    </select>
-                  </div>
-                </div>
-
-                <a
-                  href={whatsappBookingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md hover:scale-[1.01] transition-all"
+                <button
+                  type="button"
+                  disabled
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#d6c9b8] text-[#6d5644] font-bold text-sm cursor-not-allowed opacity-85"
                 >
-                  <WhatsAppIcon className="w-5 h-5 fill-white" />
-                  <span>{t("Conferma Prenotazione Panzerotti", "Confirm Panzerotti Reservation")}</span>
-                </a>
+                  <Utensils className="w-4 h-4" />
+                  <span>{t("Prenotazione Disponibile a Breve", "Booking Opening Soon")}</span>
+                </button>
               </div>
             </div>
 
